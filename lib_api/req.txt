@@ -1,0 +1,18 @@
+# Delete old empty versions if they exist
+rm alembic/versions/*_initial_migration.py 
+
+# Generate a fresh one
+alembic revision --autogenerate -m "initial_migration"
+
+alembic upgrade head. #to apply updates to DB
+
+python -m app.seed.   # to feed data into tables
+
+
+
+
+# Backend (in lib_api/)
+uvicorn app.main:app --reload
+
+# Frontend (in lib_frontend/)
+npm run dev
